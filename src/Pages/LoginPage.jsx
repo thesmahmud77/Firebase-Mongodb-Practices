@@ -1,6 +1,6 @@
 import React from "react";
 import MyContainer from "../Container/MyContainer";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const LoginPage = () => {
   return (
@@ -42,7 +42,7 @@ const LoginPage = () => {
           <p className="text-center mt-6 text-sm text-gray-500">
             If you have Account Already!!
             <span className="text-primary cursor-pointer hover:underline">
-              <Link to={"/login"}>Please Login</Link>
+              <NavLink to={"/login"}>Please Login</NavLink>
             </span>
           </p>
         </div>
