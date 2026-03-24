@@ -1,13 +1,35 @@
-import React from "react";
+import React, { use } from "react";
 import { NavLink } from "react-router";
 import MyContainer from "../Container/MyContainer";
+import { AuthContext } from "../Context/AuthContext";
+import Swal from "sweetalert2";
 
 const NavMenu = () => {
+  const { user, SignOutGoogle } = use(AuthContext);
+  console.log(user);
+
+  const handleSignOut = () => {
+    SignOutGoogle()
+      .then(() => {
+        // Sign-out successful.
+        // alert("Sign-out successful");
+        Swal.fire({
+          title: "You have logout Successfully",
+          icon: "success",
+          draggable: true,
+        });
+      })
+      .catch((error) => {
+        // An error happened.
+      });
+  };
   return (
     <MyContainer>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl text Bold">Email</h1>
+          <h1 className="text-2xl text Bold">
+            {user ? user.email : "No Email"}
+          </h1>
         </div>
         <div>
           <NavLink
@@ -42,7 +64,15 @@ const NavMenu = () => {
           </NavLink>
         </div>
         <div>
-          <img src="" alt="" />
+          {user ? (
+            <button onClick={handleSignOut} className="btn btn-primary">
+              SignOut
+            </button>
+          ) : (
+            <NavLink className="btn btn-primary" to={"/login"}>
+              Login
+            </NavLink>
+          )}
         </div>
       </div>
     </MyContainer>
